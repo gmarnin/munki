@@ -225,7 +225,7 @@ class FileRepo: Repo {
                 attributes: [.posixPermissions: 0o755]
             )
         }
-        if !((content as NSData).write(toFile: fullPath(identifier), atomically: true)) {
+        if !((content as NSData).write(toFile: fullPath(identifier), atomically: false)) {
             throw MunkiError("Write to \(identifier) failed")
         }
     }
